@@ -1,15 +1,28 @@
-const express = require('express');
-const { check, validationResult } = require('express-validator');
-const { register, login } = require('../controllers/authController');
+const express = require("express");
+const { check, validationResult } = require("express-validator");
+const { register, login } = require("../controllers/authController");
 
 const router = express.Router();
 
 router.post(
-  '/register',
+  "/register",
   [
-    check('name', 'Name is required').not().isEmpty(),
-    check('email', 'Please include a valid email').isEmail(),
-    check('password', 'Password must be at least 6 characters').isLength({ min: 6 })
+    check("userName")
+      .not()
+      .isEmpty()
+      .withMessage("Name is required")
+      .isLength({ min: 3 })
+      .withMessage("Name must be at least 3 characters long")
+      .isLength({ max: 50 })
+      .withMessage("Name must be at most 50 characters long"),
+    check("password")
+      .isLength({ min: 5 })
+      .withMessage("Password must be at least 6 characters"),
+    check("rePassword")
+      .exists()
+      .withMessage("Please confirm your password")
+      .custom((value, { req }) => value === req.body.password)
+      .withMessage("Passwords do not match"),
   ],
   (req, res, next) => {
     const errors = validationResult(req);
@@ -22,10 +35,10 @@ router.post(
 );
 
 router.post(
-  '/login',
+  "/login",
   [
-    check('email', 'Please include a valid email').isEmail(),
-    check('password', 'Password is required').exists()
+    check("userName", "userName is required").notEmpty(),
+    check("password", "Password is required").exists(),
   ],
   (req, res, next) => {
     const errors = validationResult(req);

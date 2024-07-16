@@ -1,15 +1,23 @@
-const Product = require('../models/Product');
+const Product = require("../models/Product");
 
 exports.createProduct = async (req, res) => {
-  const { name, description, price } = req.body;
+  const { name, code, brand, size, color, quantity, price } = req.body;
 
   try {
-    const product = new Product({ name, description, price });
+    const product = new Product({
+      name,
+      code,
+      brand,
+      size,
+      color,
+      quantity,
+      price,
+    });
     await product.save();
     res.json(product);
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server error');
+    res.status(500).send("Server error");
   }
 };
 
@@ -19,6 +27,6 @@ exports.getProducts = async (req, res) => {
     res.json(products);
   } catch (err) {
     console.error(err.message);
-    res.status(500).send('Server error');
+    res.status(500).send("Server error");
   }
 };
