@@ -1,0 +1,43 @@
+const express = require("express");
+const { check, validationResult } = require("express-validator");
+const {
+  createVendor,
+  getVendors,
+  deleteVendor,
+  modifyVendor,
+} = require("../controllers/vendorController");
+const authMiddleware = require("../middleware/authMiddleware");
+
+const router = express.Router();
+
+const vendorValidationRules = [
+  check("name", "يجب إدخال اسم المورد").notEmpty(),
+  check("phoneNumber")
+    .optional({ checkFalsy: true })
+    .isNumeric()
+    .withMessage("يجب إدخال ارقام فقط"),
+];
+
+const validate = (req, res, next) => {
+  const errors = validationResult(req);
+  if (!errors.isEmpty()) {
+    return res.status(400).json({ errors: errors.array() });
+  }
+  next();
+};
+
+router.post("/", authMiddleware, vendorValidationRules, validate, createVendor);
+
+router.get("/", authMiddleware, getVendors);
+
+router.delete("/:id", authMiddleware, deleteVendor);
+
+router.put(
+  "/:id",
+  authMiddleware,
+  vendorValidationRules,
+  validate,
+  modifyVendor
+);
+
+module.exports = router;

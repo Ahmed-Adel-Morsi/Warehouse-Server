@@ -11,6 +11,9 @@ app.use(express.json());
 
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/products", require("./routes/productRoutes"));
+app.use("/api/customers", require("./routes/customerRoutes"));
+app.use("/api/vendors", require("./routes/vendorRoutes"));
+app.use("/api/transactions", require("./routes/transactionRoutes"));
 
 const PORT = process.env.PORT || 5000;
 
