@@ -1,6 +1,7 @@
 const express = require("express");
 const connectDB = require("./config/db");
 const cors = require("cors");
+const { errorHandler, notFoundHandler } = require("./middleware/errorHandler");
 
 const app = express();
 
@@ -14,6 +15,9 @@ app.use("/api/products", require("./routes/productRoutes"));
 app.use("/api/customers", require("./routes/customerRoutes"));
 app.use("/api/vendors", require("./routes/vendorRoutes"));
 app.use("/api/transactions", require("./routes/transactionRoutes"));
+
+app.use(errorHandler);
+app.use(notFoundHandler);
 
 const PORT = process.env.PORT || 5000;
 

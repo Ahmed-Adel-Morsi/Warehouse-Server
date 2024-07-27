@@ -52,12 +52,16 @@ exports.login = async (req, res) => {
   try {
     let user = await User.findOne({ userName });
     if (!user) {
-      return res.status(400).json({ msg: "Invalid credentials" });
+      return res
+        .status(400)
+        .json({ msg: "هناك خطأ! تأكد من صحة اسم المستخدم او كلمة المرور" });
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-      return res.status(400).json({ msg: "Invalid credentials" });
+      return res
+        .status(400)
+        .json({ msg: "هناك خطأ! تأكد من صحة اسم المستخدم او كلمة المرور" });
     }
 
     const payload = {

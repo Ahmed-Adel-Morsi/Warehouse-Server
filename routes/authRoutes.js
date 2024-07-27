@@ -37,8 +37,8 @@ router.post(
 router.post(
   "/login",
   [
-    check("userName", "userName is required").notEmpty(),
-    check("password", "Password is required").exists(),
+    check("userName", "يجب إدخال اسم المستخدم").notEmpty(),
+    check("password", "يجب إدخال كلمة المرور").notEmpty(),
   ],
   (req, res, next) => {
     const errors = validationResult(req);
