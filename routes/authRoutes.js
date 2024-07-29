@@ -8,21 +8,22 @@ router.post(
   "/register",
   [
     check("userName")
-      .not()
-      .isEmpty()
-      .withMessage("Name is required")
+      .notEmpty()
+      .withMessage("يجب إدخال اسم المستخدم")
       .isLength({ min: 3 })
-      .withMessage("Name must be at least 3 characters long")
+      .withMessage("يجب أن يكون اسم المستخدم على الأقل 3 أحرف")
       .isLength({ max: 50 })
-      .withMessage("Name must be at most 50 characters long"),
+      .withMessage("يجب أن يكون اسم المستخدم أقل من 50 حرف"),
     check("password")
+      .notEmpty()
+      .withMessage("يجب إدخال كلمة المرور")
       .isLength({ min: 5 })
-      .withMessage("Password must be at least 6 characters"),
+      .withMessage("يجب أن تكون كلمة المرور على الأقل 5 أحرف"),
     check("rePassword")
-      .exists()
-      .withMessage("Please confirm your password")
+      .notEmpty()
+      .withMessage("يجب إعادة إدخال كلمة المرور")
       .custom((value, { req }) => value === req.body.password)
-      .withMessage("Passwords do not match"),
+      .withMessage("كلمة المرور غير متطابقة"),
   ],
   (req, res, next) => {
     const errors = validationResult(req);

@@ -10,16 +10,8 @@ const ProductSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    brand: {
-      type: String,
-      required: false,
-    },
     size: {
       type: Number,
-      required: false,
-    },
-    color: {
-      type: String,
       required: false,
     },
     quantity: {
@@ -28,6 +20,22 @@ const ProductSchema = new mongoose.Schema(
     },
     price: {
       type: Number,
+      required: false,
+    },
+    brand: {
+      type: String,
+      required: false,
+    },
+    color: {
+      type: String,
+      required: false,
+    },
+    countryOfOrigin: {
+      type: String,
+      required: false,
+    },
+    location: {
+      type: String,
       required: false,
     },
   },

@@ -1,7 +1,8 @@
 const Transaction = require("../models/Transaction");
 
 exports.createTransaction = async (req, res) => {
-  const { transactionType, quantity, price, productDetails, customerDetails } = req.body;
+  const { transactionType, quantity, price, productDetails, customerDetails } =
+    req.body;
 
   try {
     const count = await Transaction.countDocuments({ transactionType });
@@ -26,8 +27,21 @@ exports.createTransaction = async (req, res) => {
 };
 
 exports.getTransactions = async (req, res) => {
+  const { type, product_id, invoice_number } = req.query;
+
   try {
-    const transactions = await Transaction.find();
+    let query = {};
+    if (type) {
+      query.transactionType = type;
+    }
+    if (product_id) {
+      query["productDetails._id"] = product_id;
+    }
+    if (invoice_number) {
+      query.invoiceNumber = invoice_number;
+    }
+
+    const transactions = await Transaction.find(query);
     res.json(transactions);
   } catch (err) {
     console.error(err.message);

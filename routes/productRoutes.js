@@ -11,13 +11,24 @@ const authMiddleware = require("../middleware/authMiddleware");
 const router = express.Router();
 
 const productValidationRules = [
-  check("name", "Name is required").not().isEmpty(),
-  check("code", "Code is required").not().isEmpty(),
+  check("name", "يجب إدخال اسم الصنف").not().isEmpty(),
+  check("code", "يجب إدخال الكود").not().isEmpty(),
+  check("size")
+    .optional({ checkFalsy: true })
+    .isNumeric()
+    .withMessage("يجب إدخال ارقام فقط"),
+  check("quantity")
+    .optional({ checkFalsy: true })
+    .isNumeric()
+    .withMessage("يجب إدخال ارقام فقط"),
+  check("price")
+    .optional({ checkFalsy: true })
+    .isNumeric()
+    .withMessage("يجب إدخال ارقام فقط"),
   check("brand", "Brand is required").exists(),
-  check("size", "Size is required").exists(),
+  check("countryOfOrigin", "Brand is required").exists(),
+  check("location", "Color is required").exists(),
   check("color", "Color is required").exists(),
-  check("quantity", "Quantity is required").exists(),
-  check("price", "Price is required").exists(),
 ];
 
 const validate = (req, res, next) => {
@@ -28,12 +39,24 @@ const validate = (req, res, next) => {
   next();
 };
 
-router.post("/", authMiddleware, productValidationRules, validate, createProduct);
+router.post(
+  "/",
+  authMiddleware,
+  productValidationRules,
+  validate,
+  createProduct
+);
 
 router.get("/", authMiddleware, getProducts);
 
 router.delete("/:id", authMiddleware, deleteProduct);
 
-router.put("/:id", authMiddleware, productValidationRules, validate, modifyProduct);
+router.put(
+  "/:id",
+  authMiddleware,
+  productValidationRules,
+  validate,
+  modifyProduct
+);
 
 module.exports = router;
