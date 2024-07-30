@@ -15,7 +15,9 @@ const vendorValidationRules = [
   check("phoneNumber")
     .optional({ checkFalsy: true })
     .isNumeric()
-    .withMessage("يجب إدخال ارقام فقط"),
+    .withMessage("يجب إدخال ارقام فقط")
+    .matches(/^01[0-9]{9}$/)
+    .withMessage("رقم الهاتف غير صحيح"),
 ];
 
 const validate = (req, res, next) => {
