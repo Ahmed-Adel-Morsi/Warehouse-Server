@@ -27,7 +27,8 @@ exports.createTransaction = async (req, res) => {
 };
 
 exports.getTransactions = async (req, res) => {
-  const { type, product_id, invoice_number } = req.query;
+  const { type, product_id, customer_id, invoice_number } =
+    req.query;
 
   try {
     let query = {};
@@ -36,6 +37,9 @@ exports.getTransactions = async (req, res) => {
     }
     if (product_id) {
       query["productDetails._id"] = product_id;
+    }
+    if (customer_id) {
+      query["customerDetails._id"] = customer_id;
     }
     if (invoice_number) {
       query.invoiceNumber = invoice_number;
