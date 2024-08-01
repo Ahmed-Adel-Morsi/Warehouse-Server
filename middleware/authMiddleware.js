@@ -4,7 +4,11 @@ module.exports = function (req, res, next) {
   const token = req.header("Authorization");
 
   if (!token) {
-    return res.status(401).json({ msg: "No token, authorization denied" });
+    return res.json({
+      success: false,
+      message: "ليس لديك صلاحية للوصول إلى هذه الصفحة",
+      data: null,
+    });
   }
 
   try {
@@ -12,6 +16,10 @@ module.exports = function (req, res, next) {
     req.user = decoded.user;
     next();
   } catch (err) {
-    res.status(401).json({ msg: "Token is not valid" });
+    res.json({
+      success: false,
+      message: "انتهت صلاحية الجلسة",
+      data: null,
+    });
   }
 };

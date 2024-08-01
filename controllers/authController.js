@@ -9,7 +9,11 @@ exports.register = async (req, res) => {
     let user = await User.findOne({ userName });
 
     if (user) {
-      return res.status(400).json({ msg: "User already exists" });
+      return res.json({
+        success: false,
+        message: "اسم المستخدم موجود بالفعل",
+        data: null,
+      });
     }
 
     user = new User({
@@ -35,14 +39,26 @@ exports.register = async (req, res) => {
       (err, token) => {
         if (err) {
           console.error(err.message);
-          return res.status(500).send("Server error");
+          return res.json({
+            success: false,
+            message: "خطأ فى الخادم",
+            data: null,
+          });
         }
-        res.json({ token });
+        res.json({
+          success: true,
+          message: "تم التسجيل بنجاح",
+          data: { token },
+        });
       }
     );
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };
 
@@ -52,16 +68,20 @@ exports.login = async (req, res) => {
   try {
     let user = await User.findOne({ userName });
     if (!user) {
-      return res
-        .status(400)
-        .json({ msg: "هناك خطأ! تأكد من صحة اسم المستخدم او كلمة المرور" });
+      return res.json({
+        success: false,
+        message: "هناك خطأ! تأكد من صحة اسم المستخدم او كلمة المرور",
+        data: null,
+      });
     }
 
     const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
-      return res
-        .status(400)
-        .json({ msg: "هناك خطأ! تأكد من صحة اسم المستخدم او كلمة المرور" });
+      return res.json({
+        success: false,
+        message: "هناك خطأ! تأكد من صحة اسم المستخدم او كلمة المرور",
+        data: null,
+      });
     }
 
     const payload = {
@@ -76,11 +96,19 @@ exports.login = async (req, res) => {
       { expiresIn: "30d" },
       (err, token) => {
         if (err) throw err;
-        res.json({ token });
+        res.json({
+          success: true,
+          message: "تم تسجيل الدخول بنجاح",
+          data: { token },
+        });
       }
     );
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };

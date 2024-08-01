@@ -10,20 +10,8 @@ const TransactionSchema = new mongoose.Schema(
       type: String,
       required: true,
     },
-    quantity: {
-      type: Number,
-      required: true,
-    },
-    price: {
-      type: Number,
-      required: true,
-    },
-    totalPrice: {
-      type: Number,
-      required: true,
-    },
-    productDetails: {
-      type: Object,
+    products: {
+      type: Array,
       required: true,
     },
     customerDetails: {

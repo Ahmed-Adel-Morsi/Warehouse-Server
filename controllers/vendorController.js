@@ -13,20 +13,36 @@ exports.createVendor = async (req, res) => {
       phoneNumber,
     });
     await vendor.save();
-    res.json(vendor);
+    res.json({
+      success: true,
+      message: `تم اضافة المورد ${name} بنجاح`,
+      data: vendor,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };
 
 exports.getVendors = async (req, res) => {
   try {
     const vendors = await Vendor.find();
-    res.json(vendors);
+    res.json({
+      success: true,
+      message: "Done",
+      data: vendors,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };
 
@@ -37,13 +53,25 @@ exports.deleteVendor = async (req, res) => {
     const vendor = await Vendor.findByIdAndDelete(id);
 
     if (!vendor) {
-      return res.status(404).json({ msg: "Vendor not found" });
+      return res.json({
+        success: false,
+        message: "هناك خطأ! لم يتم العثور على المورد",
+        data: null,
+      });
     }
 
-    res.json({ msg: "Vendor removed" });
+    res.json({
+      success: true,
+      message: "تم حذف المورد بنجاح",
+      data: null,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };
 
@@ -55,7 +83,11 @@ exports.modifyVendor = async (req, res) => {
     let vendor = await Vendor.findById(id);
 
     if (!vendor) {
-      return res.status(404).json({ msg: "Vendor not found" });
+      return res.json({
+        success: false,
+        message: "هناك خطأ! لم يتم العثور على المورد",
+        data: null,
+      });
     }
 
     vendor = await Vendor.findByIdAndUpdate(
@@ -64,9 +96,17 @@ exports.modifyVendor = async (req, res) => {
       { new: true }
     );
 
-    res.json(vendor);
+    res.json({
+      success: true,
+      message: `تم تعديل بيانات المورد ${name} بنجاح`,
+      data: vendor,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };

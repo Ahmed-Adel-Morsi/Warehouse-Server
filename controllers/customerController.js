@@ -13,20 +13,36 @@ exports.createCustomer = async (req, res) => {
       phoneNumber,
     });
     await customer.save();
-    res.json(customer);
+    res.json({
+      success: true,
+      message: `تم اضافة العميل ${name} بنجاح`,
+      data: customer,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };
 
 exports.getCustomers = async (req, res) => {
   try {
     const customers = await Customer.find();
-    res.json(customers);
+    res.json({
+      success: true,
+      message: "Done",
+      data: customers,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };
 
@@ -37,13 +53,25 @@ exports.deleteCustomer = async (req, res) => {
     const customer = await Customer.findByIdAndDelete(id);
 
     if (!customer) {
-      return res.status(404).json({ msg: "Customer not found" });
+      return res.json({
+        success: false,
+        message: "هناك خطأ! لم يتم العثور على العميل",
+        data: null,
+      });
     }
 
-    res.json({ msg: "Customer removed" });
+    res.json({
+      success: true,
+      message: "تم حذف العميل بنجاح",
+      data: null,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };
 
@@ -55,7 +83,11 @@ exports.modifyCustomer = async (req, res) => {
     let customer = await Customer.findById(id);
 
     if (!customer) {
-      return res.status(404).json({ msg: "Customer not found" });
+      return res.json({
+        success: false,
+        message: "هناك خطأ! لم يتم العثور على العميل",
+        data: null,
+      });
     }
 
     customer = await Customer.findByIdAndUpdate(
@@ -64,9 +96,17 @@ exports.modifyCustomer = async (req, res) => {
       { new: true }
     );
 
-    res.json(customer);
+    res.json({
+      success: true,
+      message: `تم تعديل بيانات العميل ${name} بنجاح`,
+      data: customer,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };

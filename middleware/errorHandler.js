@@ -1,10 +1,18 @@
 const errorHandler = (err, req, res, next) => {
   console.error(err.stack);
-  res.status(500).json({ msg: "Something went wrong!" });
+  res.json({
+    success: false,
+    message: "حدث خطأ فى الخادم",
+    data: null,
+  });
 };
 
 const notFoundHandler = (req, res) => {
-  res.status(404).json({ msg: "Not Found" });
+  res.json({
+    success: false,
+    message: "الصفحة غير موجودة",
+    data: null,
+  });
 };
 
 module.exports = { errorHandler, notFoundHandler };

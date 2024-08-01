@@ -26,20 +26,36 @@ exports.createProduct = async (req, res) => {
       location,
     });
     await product.save();
-    res.json(product);
+    res.json({
+      success: true,
+      message: `تم إضافة ${name} بنجاح`,
+      data: product,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };
 
 exports.getProducts = async (req, res) => {
   try {
     const products = await Product.find();
-    res.json(products);
+    res.json({
+      success: true,
+      message: "Done",
+      data: products,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };
 
@@ -50,13 +66,25 @@ exports.deleteProduct = async (req, res) => {
     const product = await Product.findByIdAndDelete(id);
 
     if (!product) {
-      return res.status(404).json({ msg: "Product not found" });
+      return res.json({
+        success: false,
+        message: "هناك خطأ! لم يتم العثور على المنتج",
+        data: null,
+      });
     }
 
-    res.json({ msg: "Product removed" });
+    res.json({
+      success: true,
+      message: "تم حذف الصنف بنجاح",
+      data: null,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };
 
@@ -78,7 +106,11 @@ exports.modifyProduct = async (req, res) => {
     let product = await Product.findById(id);
 
     if (!product) {
-      return res.status(404).json({ msg: "Product not found" });
+      return res.json({
+        success: false,
+        message: "هناك خطأ! لم يتم العثور على المنتج",
+        data: null,
+      });
     }
 
     product = await Product.findByIdAndUpdate(
@@ -97,9 +129,17 @@ exports.modifyProduct = async (req, res) => {
       { new: true }
     );
 
-    res.json(product);
+    res.json({
+      success: true,
+      message: `تم تعديل ${name} بنجاح`,
+      data: product,
+    });
   } catch (err) {
     console.error(err.message);
-    res.status(500).send("Server error");
+    res.json({
+      success: false,
+      message: "خطأ فى الخادم",
+      data: null,
+    });
   }
 };
