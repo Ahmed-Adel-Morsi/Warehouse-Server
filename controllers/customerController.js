@@ -3,7 +3,8 @@ const Customer = require("../models/Customer");
 exports.createCustomer = async (req, res) => {
   const { name, address, phoneNumber } = req.body;
   const count = await Customer.countDocuments();
-  const code = count + 1;
+  const lastCustomer = await Customer.findOne().sort({ code: -1 });
+  const code = Math.max(count + 1, lastCustomer ? lastCustomer.code + 1 : 0);
 
   try {
     const customer = new Customer({
@@ -29,7 +30,7 @@ exports.createCustomer = async (req, res) => {
 
 exports.getCustomers = async (req, res) => {
   try {
-    const customers = await Customer.find();
+    const customers = await Customer.find().sort({ createdAt: -1 });
     res.json({
       success: true,
       message: "Done",

@@ -46,7 +46,7 @@ exports.getTransactions = async (req, res) => {
       query.invoiceNumber = invoice_number;
     }
 
-    const transactions = await Transaction.find(query);
+    const transactions = await Transaction.find(query).sort({ createdAt: -1 });
     res.json({
       success: true,
       message: "Done",

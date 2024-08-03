@@ -3,7 +3,8 @@ const Vendor = require("../models/Vendor");
 exports.createVendor = async (req, res) => {
   const { name, address, phoneNumber } = req.body;
   const count = await Vendor.countDocuments();
-  const code = count + 1;
+  const lastVendor = await Vendor.findOne().sort({ code: -1 });
+  const code = Math.max(count + 1, lastVendor ? lastVendor.code + 1 : 0);
 
   try {
     const vendor = new Vendor({
@@ -29,7 +30,7 @@ exports.createVendor = async (req, res) => {
 
 exports.getVendors = async (req, res) => {
   try {
-    const vendors = await Vendor.find();
+    const vendors = await Vendor.find().sort({ createdAt: -1 });
     res.json({
       success: true,
       message: "Done",
