@@ -23,7 +23,6 @@ exports.createCustomer = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
@@ -41,7 +40,6 @@ exports.getCustomers = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
@@ -56,21 +54,18 @@ exports.deleteCustomer = async (req, res) => {
       return res.json({
         success: false,
         message: "هناك خطأ! لم يتم العثور على العميل",
-        data: null,
       });
     }
 
     res.json({
       success: true,
       message: "تم حذف العميل بنجاح",
-      data: null,
     });
   } catch (err) {
     console.error(err.message);
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
@@ -86,7 +81,6 @@ exports.modifyCustomer = async (req, res) => {
       return res.json({
         success: false,
         message: "هناك خطأ! لم يتم العثور على العميل",
-        data: null,
       });
     }
 
@@ -106,7 +100,6 @@ exports.modifyCustomer = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };

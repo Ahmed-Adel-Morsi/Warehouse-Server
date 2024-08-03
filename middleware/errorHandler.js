@@ -3,7 +3,6 @@ const errorHandler = (err, req, res, next) => {
   res.json({
     success: false,
     message: "حدث خطأ فى الخادم",
-    data: null,
   });
 };
 
@@ -11,7 +10,6 @@ const notFoundHandler = (req, res) => {
   res.json({
     success: false,
     message: "الصفحة غير موجودة",
-    data: null,
   });
 };
 

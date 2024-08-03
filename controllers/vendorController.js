@@ -23,7 +23,6 @@ exports.createVendor = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
@@ -41,7 +40,6 @@ exports.getVendors = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
@@ -56,21 +54,18 @@ exports.deleteVendor = async (req, res) => {
       return res.json({
         success: false,
         message: "هناك خطأ! لم يتم العثور على المورد",
-        data: null,
       });
     }
 
     res.json({
       success: true,
       message: "تم حذف المورد بنجاح",
-      data: null,
     });
   } catch (err) {
     console.error(err.message);
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
@@ -86,7 +81,6 @@ exports.modifyVendor = async (req, res) => {
       return res.json({
         success: false,
         message: "هناك خطأ! لم يتم العثور على المورد",
-        data: null,
       });
     }
 
@@ -106,7 +100,6 @@ exports.modifyVendor = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };

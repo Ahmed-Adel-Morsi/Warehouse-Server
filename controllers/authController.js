@@ -12,7 +12,6 @@ exports.register = async (req, res) => {
       return res.json({
         success: false,
         message: "اسم المستخدم موجود بالفعل",
-        data: null,
       });
     }
 
@@ -42,7 +41,6 @@ exports.register = async (req, res) => {
           return res.json({
             success: false,
             message: "خطأ فى الخادم",
-            data: null,
           });
         }
         res.json({
@@ -57,7 +55,6 @@ exports.register = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
@@ -71,7 +68,6 @@ exports.login = async (req, res) => {
       return res.json({
         success: false,
         message: "هناك خطأ! تأكد من صحة اسم المستخدم او كلمة المرور",
-        data: null,
       });
     }
 
@@ -80,7 +76,6 @@ exports.login = async (req, res) => {
       return res.json({
         success: false,
         message: "هناك خطأ! تأكد من صحة اسم المستخدم او كلمة المرور",
-        data: null,
       });
     }
 
@@ -108,7 +103,6 @@ exports.login = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };

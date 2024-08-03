@@ -1,5 +1,7 @@
 const Product = require("../models/Product");
 
+const handleDefaultValues = (value) => (value === "" ? 0 : value);
+
 exports.createProduct = async (req, res) => {
   const {
     name,
@@ -17,11 +19,11 @@ exports.createProduct = async (req, res) => {
     const product = new Product({
       name,
       code,
+      size: handleDefaultValues(size),
+      quantity: handleDefaultValues(quantity),
+      price: handleDefaultValues(price),
       brand,
-      size,
       color,
-      quantity,
-      price,
       countryOfOrigin,
       location,
     });
@@ -36,7 +38,6 @@ exports.createProduct = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
@@ -54,7 +55,6 @@ exports.getProducts = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
@@ -69,21 +69,18 @@ exports.deleteProduct = async (req, res) => {
       return res.json({
         success: false,
         message: "هناك خطأ! لم يتم العثور على المنتج",
-        data: null,
       });
     }
 
     res.json({
       success: true,
       message: "تم حذف الصنف بنجاح",
-      data: null,
     });
   } catch (err) {
     console.error(err.message);
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
@@ -109,7 +106,6 @@ exports.modifyProduct = async (req, res) => {
       return res.json({
         success: false,
         message: "هناك خطأ! لم يتم العثور على المنتج",
-        data: null,
       });
     }
 
@@ -118,11 +114,11 @@ exports.modifyProduct = async (req, res) => {
       {
         name,
         code,
+        size: handleDefaultValues(size),
+        quantity: handleDefaultValues(quantity),
+        price: handleDefaultValues(price),
         brand,
-        size,
         color,
-        quantity,
-        price,
         countryOfOrigin,
         location,
       },
@@ -139,7 +135,6 @@ exports.modifyProduct = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };

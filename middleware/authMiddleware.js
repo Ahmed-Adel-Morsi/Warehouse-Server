@@ -7,7 +7,6 @@ module.exports = function (req, res, next) {
     return res.json({
       success: false,
       message: "ليس لديك صلاحية للوصول إلى هذه الصفحة",
-      data: null,
     });
   }
 
@@ -19,7 +18,6 @@ module.exports = function (req, res, next) {
     res.json({
       success: false,
       message: "انتهت صلاحية الجلسة",
-      data: null,
     });
   }
 };

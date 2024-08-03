@@ -24,7 +24,6 @@ exports.createTransaction = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
@@ -58,7 +57,6 @@ exports.getTransactions = async (req, res) => {
     res.json({
       success: false,
       message: "خطأ فى الخادم",
-      data: null,
     });
   }
 };
