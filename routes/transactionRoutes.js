@@ -7,11 +7,7 @@ const authMiddleware = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
-router.post(
-  "/",
-  authMiddleware,
-  createTransaction
-);
+router.post("/", authMiddleware, createTransaction);
 
 router.get("/", authMiddleware, getTransactions);
 

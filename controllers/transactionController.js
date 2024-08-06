@@ -5,7 +5,13 @@ exports.createTransaction = async (req, res) => {
 
   try {
     const count = await Transaction.countDocuments({ transactionType });
-    const invoiceNumber = count + 1;
+    const lastTransactionOfType = await Transaction.findOne({
+      transactionType,
+    }).sort({ createdAt: -1 });
+    const invoiceNumber = Math.max(
+      count + 1,
+      lastTransactionOfType ? lastTransactionOfType.invoiceNumber + 1 : 0
+    );
 
     const transaction = new Transaction({
       invoiceNumber,
@@ -29,24 +35,8 @@ exports.createTransaction = async (req, res) => {
 };
 
 exports.getTransactions = async (req, res) => {
-  const { type, product_id, customer_id, invoice_number } = req.query;
-
   try {
-    let query = {};
-    if (type) {
-      query.transactionType = type;
-    }
-    if (product_id) {
-      query.products = { $elemMatch: { _id: product_id } };
-    }
-    if (customer_id) {
-      query["customerDetails._id"] = customer_id;
-    }
-    if (invoice_number) {
-      query.invoiceNumber = invoice_number;
-    }
-
-    const transactions = await Transaction.find(query).sort({ createdAt: -1 });
+    const transactions = await Transaction.find().sort({ createdAt: -1 });
     res.json({
       success: true,
       message: "Done",
