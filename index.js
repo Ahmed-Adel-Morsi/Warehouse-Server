@@ -19,6 +19,6 @@ app.use("/api/transactions", require("./routes/transactionRoutes"));
 app.use(errorHandler);
 app.use(notFoundHandler);
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 9000;
 
 app.listen(PORT, () => console.log(`Server started on port ${PORT}`));
