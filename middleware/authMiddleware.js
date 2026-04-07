@@ -17,7 +17,7 @@ module.exports = function (req, res, next) {
   } catch (err) {
     res.json({
       success: false,
-      message: "انتهت صلاحية الجلسة",
+      message: "timeout",
     });
   }
 };
