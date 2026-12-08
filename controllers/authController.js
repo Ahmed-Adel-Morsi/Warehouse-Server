@@ -5,6 +5,15 @@ const jwt = require("jsonwebtoken");
 exports.register = async (req, res) => {
   const { userName, password } = req.body;
 
+  if (
+    typeof userName !== "string" ||
+    typeof password !== "string" ||
+    !userName ||
+    !password
+  ) {
+    return res.json({ success: false, message: "بيانات غير صحيحة" });
+  }
+
   try {
     let user = await User.findOne({ userName });
 
@@ -48,7 +57,7 @@ exports.register = async (req, res) => {
           message: "تم التسجيل بنجاح",
           data: { token },
         });
-      }
+      },
     );
   } catch (err) {
     console.error(err.message);
@@ -61,6 +70,15 @@ exports.register = async (req, res) => {
 
 exports.login = async (req, res) => {
   const { userName, password } = req.body;
+
+  if (
+    typeof userName !== "string" ||
+    typeof password !== "string" ||
+    !userName ||
+    !password
+  ) {
+    return res.json({ success: false, message: "بيانات غير صحيحة" });
+  }
 
   try {
     let user = await User.findOne({ userName });
@@ -90,13 +108,16 @@ exports.login = async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: "30d" },
       (err, token) => {
-        if (err) throw err;
+        if (err) {
+          console.error(err.message);
+          return res.json({ success: false, message: "خطأ فى الخادم" });
+        }
         res.json({
           success: true,
           message: "تم تسجيل الدخول بنجاح",
           data: { token },
         });
-      }
+      },
     );
   } catch (err) {
     console.error(err.message);
